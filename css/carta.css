@@ -1,0 +1,622 @@
+/* ============================================================
+   Unidad responsiva: --u vale como máximo 1px y se reduce según
+   el ancho y el alto de la pantalla. Todo el diseño se mide en
+   múltiplos de --u, así se adapta a cualquier celular.
+   ============================================================ */
+:root {
+  --u: min(1px, 0.26vw, 0.15vh);
+  --u: min(1px, 0.26vw, 0.15dvh);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background: #ffffff;
+  font-family: "Gochi Hand", "Comic Sans MS", cursive;
+  overflow: hidden;
+}
+
+/* ---------- Resplandor de fondo ---------- */
+.glow {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 50% 38%, rgba(255, 143, 163, 0.55), transparent 55%),
+    radial-gradient(circle at 50% 100%, rgba(255, 190, 205, 0.6), transparent 60%),
+    #fff5f7;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+
+body.opened .glow {
+  opacity: 1;
+}
+
+/* ---------- Escena ---------- */
+.scene {
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: calc(28 * var(--u));
+  padding-top: calc(250 * var(--u)); /* espacio para que la carta suba */
+}
+
+/* ---------- Sobre ---------- */
+.envelope {
+  position: relative;
+  width: calc(340 * var(--u));
+  height: calc(240 * var(--u));
+}
+
+.back {
+  position: absolute;
+  inset: 0;
+  background: #ff9a9a;
+  border-radius: calc(8 * var(--u));
+  box-shadow: 0 calc(12 * var(--u)) calc(28 * var(--u)) rgba(255, 90, 90, 0.35);
+  z-index: 1;
+}
+
+/* ---------- Carta (cerrada: totalmente dentro del sobre) ---------- */
+.letter {
+  position: absolute;
+  left: calc(20 * var(--u));
+  bottom: calc(12 * var(--u));
+  width: calc(300 * var(--u));
+  height: calc(220 * var(--u));
+  padding: calc(16 * var(--u)) calc(20 * var(--u)) 0 calc(34 * var(--u));
+  background:
+    linear-gradient(90deg,
+      transparent calc(26 * var(--u)),
+      #ff9aae calc(26 * var(--u)),
+      #ff9aae calc(28 * var(--u)),
+      transparent calc(28 * var(--u))),
+    repeating-linear-gradient(to bottom,
+      transparent 0,
+      transparent calc(25 * var(--u)),
+      #f5c6d1 calc(25 * var(--u)),
+      #f5c6d1 calc(26 * var(--u))),
+    #fff9f2;
+  background-position: 0 0, 0 calc(14 * var(--u)), 0 0;
+  border: calc(2 * var(--u)) solid #ff8fa3;
+  border-radius: calc(6 * var(--u));
+  text-align: left;
+  z-index: 2;
+  transform-origin: bottom center;
+  transition: transform 0.8s ease, box-shadow 0.8s ease;
+}
+
+/* Marco punteado interior */
+.letter::before {
+  content: "";
+  position: absolute;
+  inset: calc(5 * var(--u));
+  border: calc(1.5 * var(--u)) dotted rgba(255, 105, 135, 0.7);
+  border-radius: calc(4 * var(--u));
+  pointer-events: none;
+}
+
+.letter-title {
+  font-size: calc(23 * var(--u));
+  font-weight: normal;
+  color: #d6336c;
+  line-height: calc(26 * var(--u));
+  margin-bottom: calc(4 * var(--u));
+}
+
+.typed {
+  font-size: calc(18 * var(--u));
+  line-height: calc(26 * var(--u));
+  color: #3a2a2f;
+}
+
+/* Cursor parpadeante mientras escribe */
+.typed.writing::after {
+  content: "|";
+  color: #ff4d6d;
+  margin-left: 1px;
+  animation: parpadeo 0.7s steps(1) infinite;
+}
+
+@keyframes parpadeo {
+  50% { opacity: 0; }
+}
+
+.signature {
+  display: block;
+  margin-top: calc(6 * var(--u));
+  text-align: right;
+  font-size: calc(18 * var(--u));
+  color: #d6336c;
+  opacity: 0;
+  transform: translateY(calc(6 * var(--u)));
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.signature.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Frente del sobre ---------- */
+.front {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.front-left {
+  background: #ff9a9a;
+  clip-path: polygon(0 0, 0 100%, 50% 55%);
+  filter: brightness(0.97);
+}
+
+.front-right {
+  background: #ff9a9a;
+  clip-path: polygon(100% 0, 100% 100%, 50% 55%);
+  filter: brightness(0.97);
+}
+
+.front-bottom {
+  background: #ff8f8f;
+  clip-path: polygon(0 100%, 100% 100%, 50% 48%);
+  border-radius: 0 0 calc(8 * var(--u)) calc(8 * var(--u));
+}
+
+/* ---------- Solapa ---------- */
+.flap {
+  position: absolute;
+  top: 0;
+  left: -1px;
+  width: calc(100% + 2px);
+  height: 55%;
+  background: #ff8383;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  transform: rotateX(0deg);
+  /* al cerrar: espera a que la carta baje */
+  transition: transform 0.6s ease 0.6s, z-index 0s linear 0.9s, background 0.3s ease 0.6s;
+  z-index: 4;
+}
+
+/* ---------- Sello de cera ---------- */
+.seal {
+  position: absolute;
+  top: calc(55% - 20 * var(--u));
+  left: 50%;
+  width: calc(40 * var(--u));
+  height: calc(40 * var(--u));
+  margin-left: calc(-20 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ff5d7d, #b3123a);
+  color: #ffd6df;
+  font-family: Arial, sans-serif;
+  font-size: calc(20 * var(--u));
+  line-height: calc(40 * var(--u));
+  text-align: center;
+  box-shadow: 0 calc(3 * var(--u)) calc(8 * var(--u)) rgba(120, 0, 30, 0.45);
+  z-index: 5;
+  transition: opacity 0.3s ease 0.6s, transform 0.3s ease 0.6s;
+}
+
+/* ---------- Estado abierto ---------- */
+.envelope.open .flap {
+  transform: rotateX(180deg);
+  z-index: 0;
+  background: #ffbcbc;
+  transition: transform 0.6s ease 0s, z-index 0s linear 0.3s, background 0.3s ease 0s;
+}
+
+.envelope.open .seal {
+  opacity: 0;
+  transform: scale(0.3);
+  transition-delay: 0s;
+}
+
+.envelope.open .letter {
+  transform: translateY(calc(-215 * var(--u))) scale(1.12);
+  box-shadow: 0 0 calc(35 * var(--u)) rgba(255, 105, 135, 0.65),
+              0 calc(10 * var(--u)) calc(30 * var(--u)) rgba(214, 51, 108, 0.25);
+  transition-delay: 0.5s;
+  animation: flotar 3s ease-in-out 1.5s infinite;
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(calc(-215 * var(--u))) scale(1.12); }
+  50%      { transform: translateY(calc(-225 * var(--u))) scale(1.12); }
+}
+
+/* ---------- Botones ---------- */
+.buttons {
+  display: flex;
+  gap: calc(18 * var(--u));
+}
+
+.btn {
+  font-family: Arial, Helvetica, sans-serif;
+  font-weight: bold;
+  font-size: max(11px, calc(13.5 * var(--u)));
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #ff4d4d;
+  background: #fff;
+  border: 1.5px solid #ff4d4d;
+  border-radius: 3px;
+  padding: max(8px, calc(10 * var(--u))) max(18px, calc(30 * var(--u)));
+  cursor: pointer;
+  transition: background 0.25s ease, color 0.25s ease, transform 0.15s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:hover {
+  background: #ff4d4d;
+  color: #fff;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* ---------- Botón Siguiente ---------- */
+.next-row {
+  margin-top: calc(-10 * var(--u));
+  opacity: 0;
+  transform: translateY(calc(8 * var(--u)));
+  pointer-events: none;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.next-row.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.btn-next {
+  background: #ff4d4d;
+  color: #fff;
+  animation: latido 1.4s ease-in-out infinite;
+}
+
+.btn-next:hover {
+  background: #d93636;
+  border-color: #d93636;
+}
+
+@keyframes latido {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.07); }
+}
+
+/* La página 1 se desvanece al pasar a la 2 */
+.scene {
+  transition: opacity 0.6s ease;
+}
+
+body.page2 .scene,
+body.page2 .glow {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ---------- Corazones y pétalos que caen (detrás de la carta) ---------- */
+.hearts {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.heart-fall {
+  position: absolute;
+  top: -80px;
+  line-height: 1;
+  animation-name: caer;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes caer {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--dx, 0px), 115vh) rotate(var(--rot, 40deg));
+    opacity: 0.9;
+  }
+}
+
+/* ---------- Destellos ---------- */
+.sparkles {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 0;
+  height: 100%;
+  pointer-events: none;
+  z-index: 6;
+}
+
+.sparkle {
+  position: absolute;
+  line-height: 1;
+  animation: brillar 1.6s ease-out forwards;
+}
+
+@keyframes brillar {
+  0%   { transform: scale(0) rotate(0deg); opacity: 0; }
+  40%  { transform: scale(1) rotate(90deg); opacity: 1; }
+  100% { transform: scale(0) rotate(180deg); opacity: 0; }
+}
+
+
+/* ============================================================
+   PÁGINA 2: FLORES AMARILLAS
+   ============================================================ */
+.pagina2 {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background:
+    radial-gradient(circle at 50% 45%, #1b262e 0%, #0b1115 70%);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.8s ease, visibility 0s linear 0.8s;
+}
+
+.pagina2.show {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+
+.petalos {
+  z-index: 1;
+}
+
+/* Panel con la corona. Todo dentro usa cqw (relativo a su ancho). */
+.panel {
+  position: relative;
+  z-index: 2;
+  width: min(94vw, 560px, 70vh);
+  width: min(94vw, 560px, 70dvh);
+  aspect-ratio: 5 / 6;
+  container-type: inline-size;
+  background: #11181d;
+  border-radius: 6cqw;
+  box-shadow: 0 0 40px rgba(255, 214, 0, 0.12);
+  font-family: "Gochi Hand", "Comic Sans MS", cursive;
+  overflow: hidden;
+}
+
+.corona {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---- Animaciones de la corona (se activan con .show) ---- */
+.tallo {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.pagina2.show .tallo {
+  animation: dibujar 2.4s ease forwards;
+}
+
+@keyframes dibujar {
+  to { stroke-dashoffset: 0; }
+}
+
+.hoja-g,
+.flor-g {
+  transform-box: fill-box;
+  transform: scale(0);
+}
+
+.hoja-g {
+  transform-origin: 0% 50%;
+}
+
+.flor-g {
+  transform-origin: 50% 50%;
+}
+
+.pagina2.show .hoja-g {
+  animation: crecer 0.8s ease forwards;
+  animation-delay: var(--d, 1s);
+}
+
+.pagina2.show .flor-g {
+  animation: florecer 1s cubic-bezier(0.2, 1.5, 0.4, 1) forwards;
+  animation-delay: var(--d, 2s);
+}
+
+@keyframes crecer {
+  to { transform: scale(1); }
+}
+
+@keyframes florecer {
+  0%   { transform: scale(0) rotate(-90deg); }
+  100% { transform: scale(1) rotate(0deg); }
+}
+
+.balanceo {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+.pagina2.show .balanceo {
+  animation: balanceo 4s ease-in-out 3s infinite alternate;
+}
+
+@keyframes balanceo {
+  from { transform: rotate(-6deg); }
+  to   { transform: rotate(6deg); }
+}
+
+.punto {
+  opacity: 0;
+}
+
+.pagina2.show .punto {
+  animation: titilar 2s ease-in-out 2s infinite alternate;
+  animation-delay: calc(2s + var(--d, 0s));
+}
+
+@keyframes titilar {
+  from { opacity: 0.1; }
+  to   { opacity: 1; }
+}
+
+/* ---- Textos ---- */
+.contenido {
+  position: absolute;
+  inset: 22% 27% 19%;
+}
+
+.vista {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(2cqw);
+  transition: opacity 0.7s ease, transform 0.7s ease, visibility 0s linear 0.7s;
+}
+
+.vista-uno {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.pagina2:not(.show) .vista-uno {
+  opacity: 0;
+}
+
+.pagina2.show .vista-uno {
+  animation: aparecer 1.2s ease 3s backwards;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(3cqw); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Al abrir el regalo, se intercambian las vistas */
+.panel.regalo-abierto .vista-uno {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-2cqw);
+  transition: opacity 0.7s ease, transform 0.7s ease, visibility 0s linear 0.7s;
+}
+
+.panel.regalo-abierto .vista-regalo {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+
+.titulo {
+  font-size: 7.6cqw;
+  font-weight: normal;
+  line-height: 1.1;
+  color: #ffe600;
+  text-shadow: 0 0 2.4cqw rgba(255, 214, 0, 0.55);
+}
+
+.titulo span {
+  display: block;
+  font-size: 6cqw;
+  line-height: 1.2;
+}
+
+.sub {
+  font-size: 4.8cqw;
+  line-height: 1.15;
+  color: #ffe600;
+  margin-top: 1.4cqw;
+}
+
+.mensaje {
+  font-size: 3.7cqw;
+  line-height: 1.32;
+  color: #fff3b0;
+  margin: 2cqw 0 2.6cqw;
+}
+
+.ver {
+  font-family: inherit;
+  font-size: 3.7cqw;
+  color: #1a1a1a;
+  background: #ffee00;
+  border: 0;
+  border-radius: 99px;
+  padding: 1.3cqw 5.5cqw;
+  cursor: pointer;
+  box-shadow: 0 0 2.5cqw rgba(255, 238, 0, 0.45);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ver:hover {
+  transform: scale(1.06);
+  box-shadow: 0 0 4cqw rgba(255, 238, 0, 0.8);
+}
+
+.ver:active {
+  transform: scale(0.96);
+}
+
+/* ---- Volver a la carta ---- */
+.volver {
+  position: relative;
+  z-index: 2;
+  font-family: "Gochi Hand", "Comic Sans MS", cursive;
+  font-size: 16px;
+  color: #ffe45c;
+  background: transparent;
+  border: 0;
+  padding: 4px 10px;
+  cursor: pointer;
+  opacity: 0.8;
+}
+
+.volver:hover {
+  opacity: 1;
+  text-decoration: underline;
+}

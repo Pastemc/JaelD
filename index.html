@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Gochi+Hand&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/carta.css">
+    <link rel="icon" href="img/flowers.png" type="image/x-icon">
+    <title>LOVE LETTER</title>
+</head>
+
+<body>
+    <!-- ===================== PÁGINA 1: LA CARTA ===================== -->
+
+    <!-- Resplandor de fondo (aparece al abrir) -->
+    <div class="glow"></div>
+
+    <!-- Corazones y pétalos que caen -->
+    <div class="hearts" id="hearts"></div>
+
+    <main class="scene" id="pagina1">
+        <!-- Destellos alrededor de la carta -->
+        <div class="sparkles" id="sparkles"></div>
+
+        <div class="envelope" id="envelope">
+            <!-- Fondo del sobre -->
+            <div class="back"></div>
+
+            <!-- Carta interior -->
+            <div class="letter">
+                <h2 class="letter-title">Para ti 💌</h2>
+                <p class="typed" id="typed"
+                    data-text="En cada latido de mi corazón, encuentro un susurro de tu nombre, recordándome lo afortunado que soy, por haberte conocido... 💗"></p>
+                <span class="signature" id="signature">— Con todo mi amor</span>
+            </div>
+
+            <!-- Frente del sobre (bolsillo) -->
+            <div class="front front-left"></div>
+            <div class="front front-right"></div>
+            <div class="front front-bottom"></div>
+
+            <!-- Solapa superior -->
+            <div class="flap"></div>
+
+            <!-- Sello de cera -->
+            <div class="seal">♥</div>
+        </div>
+
+        <div class="buttons">
+            <button class="btn" id="btnOpen" type="button">Abrir</button>
+            <button class="btn" id="btnReset" type="button">Reset</button>
+        </div>
+
+        <!-- Aparece cuando termina de escribirse la carta -->
+        <div class="next-row" id="nextRow">
+            <button class="btn btn-next" id="btnNext" type="button">Siguiente ➜</button>
+        </div>
+    </main>
+
+    <!-- ===================== PÁGINA 2: FLORES AMARILLAS ===================== -->
+    <section class="pagina2" id="pagina2" aria-label="Flores amarillas">
+        <!-- Pétalos que caen -->
+        <div class="hearts petalos" id="petalos"></div>
+
+        <div class="panel" id="panel">
+            <!-- Corona de flores (SVG) -->
+            <svg class="corona" viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                    <linearGradient id="gHoja" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#3fbd4d" />
+                        <stop offset="1" stop-color="#17702a" />
+                    </linearGradient>
+                    <radialGradient id="gPetalo" cx="50%" cy="85%" r="90%">
+                        <stop offset="0" stop-color="#ffb300" />
+                        <stop offset="0.55" stop-color="#ffd91a" />
+                        <stop offset="1" stop-color="#fff176" />
+                    </radialGradient>
+
+                    <!-- Hoja -->
+                    <g id="hoja">
+                        <path d="M0 0 C8 -13 30 -15 46 0 C30 15 8 13 0 0Z" fill="url(#gHoja)" />
+                        <path d="M3 0 L38 0" stroke="#bdf2c1" stroke-width="1" stroke-opacity=".6" fill="none" />
+                    </g>
+
+                    <!-- Flor amarilla de 6 pétalos -->
+                    <g id="flor">
+                        <g fill="url(#gPetalo)" stroke="#f0a000" stroke-width="1">
+                            <path d="M0 0 C-14 -10 -16 -36 0 -48 C16 -36 14 -10 0 0Z" />
+                            <path d="M0 0 C-14 -10 -16 -36 0 -48 C16 -36 14 -10 0 0Z" transform="rotate(60)" />
+                            <path d="M0 0 C-14 -10 -16 -36 0 -48 C16 -36 14 -10 0 0Z" transform="rotate(120)" />
+                            <path d="M0 0 C-14 -10 -16 -36 0 -48 C16 -36 14 -10 0 0Z" transform="rotate(180)" />
+                            <path d="M0 0 C-14 -10 -16 -36 0 -48 C16 -36 14 -10 0 0Z" transform="rotate(240)" />
+                            <path d="M0 0 C-14 -10 -16 -36 0 -48 C16 -36 14 -10 0 0Z" transform="rotate(300)" />
+                        </g>
+                        <circle r="7" fill="#ff9100" />
+                        <g stroke="#c96a00" stroke-width="1.2" stroke-linecap="round">
+                            <path d="M0 0 L0 -15" /><path d="M0 0 L13 -8" /><path d="M0 0 L-13 -8" />
+                            <path d="M0 0 L12 9" /><path d="M0 0 L-12 9" />
+                        </g>
+                        <g fill="#ffe082">
+                            <circle cy="-16" r="2" /><circle cx="13" cy="-9" r="2" /><circle cx="-13" cy="-9" r="2" />
+                            <circle cx="12" cy="10" r="2" /><circle cx="-12" cy="10" r="2" />
+                        </g>
+                    </g>
+
+                    <!-- Capullo -->
+                    <g id="capullo">
+                        <path d="M0 0 C-9 -6 -9 -22 0 -32 C9 -22 9 -6 0 0Z" fill="url(#gPetalo)" stroke="#f0a000" stroke-width="1" />
+                        <path d="M0 0 C-5 4 -8 10 -6 16 M0 0 C5 4 8 10 6 16" stroke="#2e9b3a" stroke-width="2" fill="none" />
+                    </g>
+                </defs>
+
+                <!-- LADO IZQUIERDO (el derecho es su espejo) -->
+                <g id="lado">
+                    <!-- Tallos -->
+                    <g fill="none" stroke="#3cb54a" stroke-linecap="round">
+                        <path class="tallo" pathLength="1" stroke-width="3.4"
+                            d="M200 440 C150 430 62 385 52 285 C44 205 66 120 112 44" />
+                        <path class="tallo" pathLength="1" stroke-width="2"
+                            d="M196 438 C150 442 96 422 70 382 C60 364 62 346 76 340" />
+                        <path class="tallo" pathLength="1" stroke-width="2"
+                            d="M52 285 C30 270 24 240 38 222 C48 212 60 220 56 232" />
+                        <path class="tallo" pathLength="1" stroke-width="2"
+                            d="M112 44 C122 28 142 20 160 26" />
+                        <path class="tallo" pathLength="1" stroke-width="2"
+                            d="M60 230 C84 214 100 190 98 158" />
+                        <path class="tallo" pathLength="1" stroke-width="1.6"
+                            d="M130 428 C150 410 160 392 172 380" />
+                    </g>
+
+                    <!-- Hojas -->
+                    <g><g transform="translate(150 428) rotate(-30) scale(1.0)"><use class="hoja-g" style="--d:.9s" href="#hoja" /></g></g>
+                    <g><g transform="translate(100 405) rotate(210) scale(1.1)"><use class="hoja-g" style="--d:1.0s" href="#hoja" /></g></g>
+                    <g><g transform="translate(72 372) rotate(-35) scale(1.0)"><use class="hoja-g" style="--d:1.1s" href="#hoja" /></g></g>
+                    <g><g transform="translate(56 322) rotate(205) scale(1.1)"><use class="hoja-g" style="--d:1.2s" href="#hoja" /></g></g>
+                    <g><g transform="translate(53 270) rotate(-20) scale(.9)"><use class="hoja-g" style="--d:1.3s" href="#hoja" /></g></g>
+                    <g><g transform="translate(56 200) rotate(200) scale(1.0)"><use class="hoja-g" style="--d:1.4s" href="#hoja" /></g></g>
+                    <g><g transform="translate(70 150) rotate(-40) scale(1.0)"><use class="hoja-g" style="--d:1.5s" href="#hoja" /></g></g>
+                    <g><g transform="translate(88 108) rotate(215) scale(1.0)"><use class="hoja-g" style="--d:1.6s" href="#hoja" /></g></g>
+                    <g><g transform="translate(100 70) rotate(-60) scale(.9)"><use class="hoja-g" style="--d:1.7s" href="#hoja" /></g></g>
+                    <g><g transform="translate(112 44) rotate(-85) scale(1.2)"><use class="hoja-g" style="--d:1.8s" href="#hoja" /></g></g>
+                    <g><g transform="translate(160 26) rotate(-20) scale(.8)"><use class="hoja-g" style="--d:1.9s" href="#hoja" /></g></g>
+
+                    <!-- Flores -->
+                    <g transform="translate(120 88) rotate(15) scale(.62)">
+                        <g class="flor-g" style="--d:2.0s"><g class="balanceo"><use href="#flor" /></g></g>
+                    </g>
+                    <g transform="translate(66 218) rotate(-15) scale(.95)">
+                        <g class="flor-g" style="--d:2.2s"><g class="balanceo"><use href="#flor" /></g></g>
+                    </g>
+                    <g transform="translate(104 336) rotate(30) scale(.78)">
+                        <g class="flor-g" style="--d:2.4s"><g class="balanceo"><use href="#flor" /></g></g>
+                    </g>
+
+                    <!-- Capullos -->
+                    <g transform="translate(130 140) rotate(30) scale(.8)"><g class="flor-g" style="--d:2.5s"><use href="#capullo" /></g></g>
+                    <g transform="translate(36 268) rotate(-30) scale(.9)"><g class="flor-g" style="--d:2.6s"><use href="#capullo" /></g></g>
+                    <g transform="translate(176 378) rotate(20) scale(.8)"><g class="flor-g" style="--d:2.7s"><use href="#capullo" /></g></g>
+
+                    <!-- Puntos de polen -->
+                    <g fill="#fff6c8">
+                        <circle class="punto" style="--d:0s" cx="30" cy="150" r="2.2" />
+                        <circle class="punto" style="--d:.6s" cx="92" cy="36" r="2" />
+                        <circle class="punto" style="--d:1.2s" cx="24" cy="330" r="2.4" />
+                        <circle class="punto" style="--d:.3s" cx="150" cy="210" r="2" />
+                        <circle class="punto" style="--d:.9s" cx="120" cy="400" r="2" />
+                        <circle class="punto" style="--d:1.5s" cx="158" cy="62" r="2.2" />
+                    </g>
+                </g>
+
+                <!-- (el lado derecho se genera como espejo desde js/carta.js) -->
+
+                <!-- Flor central inferior -->
+                <g transform="translate(200 398) scale(.62)">
+                    <g class="flor-g" style="--d:2.9s"><g class="balanceo"><use href="#flor" /></g></g>
+                </g>
+            </svg>
+
+            <!-- Textos -->
+            <div class="contenido">
+                <!-- Vista 1 -->
+                <div class="vista vista-uno">
+                    <h2 class="titulo">Dulce Jael <span>🧡</span></h2>
+                    <p class="sub">Flores amarillas para ti!</p>
+                    <p class="mensaje">
+                        Tienes una mirada tan cautivadora que el tiempo se detiene al verte.
+                        Eres hermosa, por dentro y por fuera.
+                    </p>
+                    <button class="ver" id="btnRegalo" type="button">Ver regalo</button>
+                </div>
+
+                <!-- Vista 2: el regalo -->
+                <div class="vista vista-regalo">
+                    <h2 class="titulo">Mi regalo 🌻</h2>
+                    <p class="mensaje">
+                        Cada flor amarilla guarda un suspiro por tu mirada, Jael:
+                        esa que ilumina todo lo que toca. Gracias por existir.
+                    </p>
+                    <button class="ver" id="btnVolverRegalo" type="button">Volver</button>
+                </div>
+            </div>
+        </div>
+
+        <button class="volver" id="btnVolverCarta" type="button">← Volver a la carta</button>
+    </section>
+
+    <script src="js/carta.js"></script>
+</body>
+
+</html>
